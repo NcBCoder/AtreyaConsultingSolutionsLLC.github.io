@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atreya Consulting Solutions LLC</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #fdf6e3;
+      --navy: #1a2340;
+      --slate: #4a6070;
+      --form-bg: #4a6070;
+      --form-text: #dde8e0;
+      --accent: #e8dfc8;
+      --border: rgba(255,255,255,0.25);
+      --font-display: 'Georgia', serif;
+      --font-body: 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--navy);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 48px;
+      background: var(--cream);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(26,35,64,0.08);
+    }
+
+    .nav-logo {
+      font-family: var(--font-body);
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--navy);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 2px;
+      transition: border-color 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      border-color: var(--navy);
+    }
+
+    /* ── HERO IMAGE ── */
+    .hero-image {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(100%) contrast(1.05);
+      background: #2a2a2a;
+    }
+
+    .hero-placeholder {
+      width: 100%;
+      height: 420px;
+      background: linear-gradient(135deg, #1a1a1a 0%, #3a3a3a 50%, #1a1a1a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 40px,
+        rgba(255,255,255,0.02) 40px,
+        rgba(255,255,255,0.02) 80px
+      );
+    }
+
+    /* ── SECTION SHARED ── */
+    .section {
+      padding: 80px 48px;
+    }
+
+    /* ── INTRO SECTION ── */
+    .intro {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+      padding: 80px 48px;
+    }
+
+    .intro-heading {
+      font-family: var(--font-body);
+      font-weight: 900;
+      font-size: clamp(32px, 4vw, 52px);
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      color: var(--navy);
+    }
+
+    .intro-body p {
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--navy);
+      margin-bottom: 20px;
+    }
+
+    /* ── SERVICES LIST ── */
+    .services {
+      padding: 0 48px 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .service-item {
+      display: grid;
+      grid-template-columns: 160px 280px 1fr auto;
+      gap: 32px;
+      align-items: center;
+      padding: 40px 0;
+      border-top: 1px solid rgba(26,35,64,0.15);
+      text-decoration: none;
+      color: var(--navy);
+      transition: background 0.2s;
+    }
+
+    .service-item:last-child {
+      border-bottom: 1px solid rgba(26,35,64,0.15);
+    }
+
+    .service-img {
+      width: 160px;
+      height: 110px;
+      object-fit: cover;
+      display: block;
+      border-radius: 4px;
+    }
+
+    .service-img-placeholder {
+      width: 160px;
+      height: 110px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .service-name {
+      font-weight: 900;
+      font-size: 18px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .service-desc {
+      font-size: 15px;
+      line-height: 1.6;
+      color: rgba(26,35,64,0.75);
+    }
+
+    .service-price {
+      font-weight: 700;
+      font-size: 18px;
+      white-space: nowrap;
+    }
+
+    /* ── CONTACT SECTION ── */
+    .contact-section {
+      background: var(--form-bg);
+      padding: 80px 48px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .contact-heading {
+      font-weight: 900;
+      font-size: clamp(36px, 5vw, 64px);
+      line-height: 1.0;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .contact-subtext {
+      color: var(--accent);
+      font-size: 16px;
+      margin-top: 24px;
+      opacity: 0.85;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .form-group label span {
+      font-weight: 400;
+      opacity: 0.7;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      background: rgba(255,255,255,0.12);
+      border: 1.5px solid rgba(255,255,255,0.2);
+      border-radius: 50px;
+      padding: 14px 20px;
+      color: var(--accent);
+      font-size: 15px;
+      font-family: var(--font-body);
+      outline: none;
+      transition: border-color 0.2s;
+      width: 100%;
+    }
+
+    .form-group textarea {
+      border-radius: 16px;
+      resize: vertical;
+      min-height: 130px;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: rgba(221,232,224,0.4);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: rgba(255,255,255,0.55);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .checkbox-row label {
+      font-size: 12px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--accent);
+      opacity: 0.8;
+      cursor: pointer;
+    }
+
+    .submit-btn {
+      background: var(--accent);
+      color: var(--form-bg);
+      border: none;
+      border-radius: 50px;
+      padding: 16px 36px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      width: fit-content;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+
+    .submit-btn:hover {
+      opacity: 0.88;
+      transform: translateY(-1px);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      color: rgba(221,232,224,0.7);
+      text-align: center;
+      padding: 28px 48px;
+      font-size: 13px;
+      letter-spacing: 0.03em;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 18px 24px; }
+      .nav-logo { font-size: 13px; }
+      .nav-links { gap: 20px; }
+
+      .intro,
+      .contact-section {
+        grid-template-columns: 1fr;
+        gap: 36px;
+        padding: 48px 24px;
+      }
+
+      .section, .services { padding: 40px 24px; }
+
+      .service-item {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .service-img,
+      .service-img-placeholder { width: 100%; height: 180px; }
+
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">Atreya Consulting Solutions LLC</a>
+    <ul class="nav-links">
+      <li><a href="#services" class="active">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#cart">Cart</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO IMAGE (grayscale laptop visual) -->
+  <div class="hero-placeholder" style="height:420px;">
+    <svg width="120" height="80" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:0.18;">
+      <rect x="10" y="10" width="100" height="55" rx="4" stroke="white" stroke-width="2"/>
+      <rect x="2" y="65" width="116" height="6" rx="3" fill="white" opacity="0.5"/>
+      <rect x="22" y="15" width="76" height="45" rx="2" fill="white" opacity="0.15"/>
+    </svg>
+  </div>
+
+  <!-- INTRO / ABOUT -->
+  <section id="about" class="intro">
+    <div>
+      <h2 class="intro-heading">Practical Guidance,<br>Real Results</h2>
+    </div>
+    <div class="intro-body">
+      <p>We believe consulting should feel like a partnership, not a lecture. That's why we listen first, share clear recommendations, and stay by your side while you put ideas into action.</p>
+      <p>Our mission is simple: make growth less overwhelming. Together, we'll turn challenges into easy-to-follow steps so you can move forward with confidence.</p>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="services">
+
+    <a href="#contact" class="service-item">
+      <div class="service-img-placeholder" style="background:#d8cfc0;">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><rect x="8" y="12" width="32" height="24" rx="2" stroke="#6b5d4b" stroke-width="2"/><line x1="8" y1="20" x2="40" y2="20" stroke="#6b5d4b" stroke-width="2"/></svg>
+      </div>
+      <div class="service-name">Basic Service</div>
+      <div class="service-desc">Describe important details like price, value, length of service, and why it's unique. Or use these sections to showcase different key values of your products or services.</div>
+      <div class="service-price">$99.00</div>
+    </a>
+
+    <a href="#contact" class="service-item">
+      <div class="service-img-placeholder" style="background:#c8c4b8;">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="20" r="10" stroke="#555" stroke-width="2"/><path d="M24 30v10" stroke="#555" stroke-width="2"/></svg>
+      </div>
+      <div class="service-name">Intermediate Service</div>
+      <div class="service-desc">Describe important details like price, value, length of service, and why it's unique. Or use these sections to showcase different key values of your products or services.</div>
+      <div class="service-price">$149.00</div>
+    </a>
+
+    <a href="#contact" class="service-item">
+      <div class="service-img-placeholder" style="background:#b5c2b0;">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><path d="M12 36 L24 12 L36 36" stroke="#4a6050" stroke-width="2"/><line x1="15" y1="28" x2="33" y2="28" stroke="#4a6050" stroke-width="2"/></svg>
+      </div>
+      <div class="service-name">Advanced Service</div>
+      <div class="service-desc">Describe important details like price, value, length of service, and why it's unique. Or use these sections to showcase different key values of your products or services.</div>
+      <div class="service-price">$199.00</div>
+    </a>
+
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact-section">
+    <div>
+      <h2 class="contact-heading">Ready To<br>Get<br>Started?</h2>
+      <p class="contact-subtext">Send us a quick note and let's map out the next steps together.</p>
+    </div>
+
+    <div class="contact-form">
+      <!-- Name row -->
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name <span>(required)</span></label>
+          <input type="text" placeholder="" required />
+        </div>
+        <div class="form-group">
+          <label>Last Name <span>(required)</span></label>
+          <input type="text" placeholder="" required />
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label>Email <span>(required)</span></label>
+        <input type="email" placeholder="" required />
+      </div>
+
+      <!-- Newsletter checkbox -->
+      <div class="checkbox-row">
+        <input type="checkbox" id="newsletter" />
+        <label for="newsletter">Sign up for news and updates</label>
+      </div>
+
+      <!-- Message -->
+      <div class="form-group">
+        <label>Message <span>(required)</span></label>
+        <textarea placeholder="" required></textarea>
+      </div>
+
+      <button class="submit-btn" type="button">Submit</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2026 Atreya Consulting Solutions LLC. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
